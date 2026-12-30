@@ -1,0 +1,20 @@
+/* preloader */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+}
+.preloader .count {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  color: var(--gold);
+  font-size: 28px;
+  font-variant-numeric: tabular-nums;
+}
+.preloader svg {
+  filter: drop-shadow(0 0 10px #ffd97a);
+}

@@ -1,0 +1,123 @@
+@media (max-width: 1100px) {
+  .top {
+    grid-template-columns: 1fr auto;
+  }
+  .burger {
+    display: block;
+  }
+  .top nav {
+    display: none;
+    position: absolute;
+    top: 72px;
+    right: var(--pad);
+    flex-direction: column;
+    border-radius: 18px;
+    background: rgba(8, 10, 28, 0.94);
+    color: #fff;
+    min-width: 190px;
+  }
+  .top nav.open {
+    display: flex;
+  }
+  .light .top nav {
+    background: rgba(255, 255, 255, 0.96);
+    color: var(--navy);
+  }
+  .top nav button {
+    padding: 11px 16px;
+    text-align: left;
+    font-size: 15px;
+  }
+}
+@media (max-width: 899px) {
+  .panel {
+    left: 12px;
+    right: 12px;
+    width: auto;
+    top: auto;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    translate: none;
+    max-height: 52svh;
+  }
+  .trades {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    max-width: 300px;
+    justify-self: center;
+  }
+}
+@media (max-width: 560px) {
+  .title {
+    top: 80px;
+  }
+  .huge.title {
+    font-size: clamp(42px, 13.5vw, 70px);
+  }
+  .node div {
+    max-width: 92px;
+    left: -4px;
+    top: 14px;
+  }
+  .node h3 {
+    font-size: 15px;
+  }
+  .node p {
+    font-size: 10px;
+  }
+  .node:last-child div {
+    translate: -55px 0;
+  }
+  .spot span {
+    font-size: 11px;
+    padding: 1px 6px;
+  }
+  .bento {
+    grid-template-columns: 1fr 1fr;
+  }
+  .red {
+    grid-column: 1 / -1;
+  }
+  .tile {
+    padding: 18px;
+  }
+  .hang {
+    width: calc(33.3% - 12px);
+    min-width: 96px;
+    padding: 12px;
+  }
+  .hang span {
+    font-size: 14px;
+  }
+  .hang small {
+    font-size: 11px;
+  }
+  .talk-btn {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (max-width: 899px) {
+  .light .logo {
+    padding: 6px 12px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.85);
+  }
+  .light .burger {
+    background: rgba(255, 255, 255, 0.85);
+  }
+}
+@media (max-width: 560px) {
+  .tile.wide {
+    padding-bottom: 56px;
+    min-height: 210px;
+  }
+}

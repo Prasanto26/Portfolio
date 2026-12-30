@@ -1,0 +1,133 @@
+/* sections */
+.tall {
+  height: var(--h);
+}
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.title {
+  position: absolute;
+  left: var(--pad);
+  top: clamp(76px, 12vh, 130px);
+  text-shadow: 0 0 40px rgba(255, 255, 255, 0.18);
+  pointer-events: none;
+}
+.caption {
+  position: absolute;
+  left: var(--pad);
+  bottom: max(28px, env(safe-area-inset-bottom));
+  max-width: 34ch;
+  font-size: clamp(14px, 1.3vw, 17px);
+  text-shadow: 0 1px 10px #000;
+}
+
+.hero {
+  display: grid;
+  place-items: center;
+}
+.hero-title {
+  text-shadow: 0 0 60px rgba(255, 235, 180, 0.35);
+  white-space: nowrap;
+}
+.hero-title .char {
+  opacity: 0;
+}
+.hero-meta {
+  position: absolute;
+  inset: auto var(--pad) max(28px, env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  font-size: 14px;
+  opacity: 0;
+}
+.hint {
+  opacity: 0.7;
+  animation: bob 2s ease-in-out infinite;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+.beat {
+  position: absolute;
+  inset: 0;
+  padding: clamp(90px, 14vh, 150px) var(--pad) 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.beat p {
+  max-width: 36ch;
+  font-size: clamp(16px, 1.6vw, 21px);
+  text-shadow: 0 1px 14px #000;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: 0.6s 0.25s;
+}
+.beat .char {
+  opacity: 0;
+  transform: translateY(0.6em) rotateX(-70deg);
+  transition:
+    opacity 0.5s,
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.beat .word .char:nth-child(2n) {
+  transition-delay: 0.06s;
+}
+.beat .word .char:nth-child(3n) {
+  transition-delay: 0.12s;
+}
+.beat.on .char {
+  opacity: 1;
+  transform: none;
+}
+.beat.on p {
+  opacity: 1;
+  transform: none;
+}
+.beat .huge {
+  max-width: 9ch;
+  text-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+}
+
+.nodes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.node {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+.node div {
+  position: relative;
+  top: 18px;
+  left: -6px;
+  width: max-content;
+  max-width: 190px;
+  transition:
+    opacity 0.5s,
+    transform 0.5s;
+}
+.node h3 {
+  font-size: clamp(17px, 2vw, 30px);
+  line-height: 1.1;
+}
+.node p {
+  font-size: clamp(11px, 1vw, 14px);
+  opacity: 0.8;
+}
+.app:not([data-active='why']) .nodes {
+  visibility: hidden;
+}

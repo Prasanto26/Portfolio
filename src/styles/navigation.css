@@ -1,0 +1,118 @@
+/* navigation */
+.top {
+  position: fixed;
+  z-index: 10;
+  inset: 0 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 18px var(--pad);
+  opacity: 0;
+}
+.logo {
+  justify-self: start;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  font-size: 18px;
+}
+.top nav {
+  display: flex;
+  gap: 2px;
+  padding: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 99px;
+  background: rgba(8, 10, 28, 0.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.top nav button {
+  padding: 6px 13px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 500;
+  transition:
+    background 0.3s,
+    color 0.3s;
+  white-space: nowrap;
+}
+.top nav button:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.top nav button.on {
+  background: var(--ink);
+  color: #0a0d25;
+}
+.right {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.talk-btn {
+  font-size: 14px;
+  font-weight: 600;
+}
+.burger {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+.burger span {
+  display: block;
+  width: 16px;
+  height: 1.5px;
+  background: currentColor;
+  margin: 5px auto;
+}
+.cord {
+  width: 24px;
+  height: 44px;
+  position: relative;
+}
+.cord::before {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: -20px;
+  height: 46px;
+  width: 1.5px;
+  background: var(--gold);
+  transition: height 0.3s;
+}
+.cord i {
+  position: absolute;
+  left: 6px;
+  top: 24px;
+  width: 12px;
+  height: 16px;
+  border-radius: 6px;
+  background: #e8562f;
+  box-shadow: 0 0 14px #ffb04d;
+  transition: top 0.3s;
+}
+.cord:active::before {
+  height: 56px;
+}
+.cord:active i {
+  top: 34px;
+}
+.cord.off i {
+  background: #555a78;
+  box-shadow: none;
+}
+.light .top {
+  color: var(--navy);
+}
+.light .top nav {
+  background: rgba(255, 255, 255, 0.6);
+  border-color: rgba(20, 33, 92, 0.18);
+}
+.light .top nav button.on {
+  background: var(--navy);
+  color: #fff;
+}
+.light .burger {
+  border-color: rgba(20, 33, 92, 0.3);
+}

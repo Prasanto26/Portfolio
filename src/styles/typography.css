@@ -1,0 +1,23 @@
+/* type */
+.split .word {
+  display: inline-block;
+  white-space: nowrap;
+  perspective: 600px;
+}
+.split .char {
+  display: inline-block;
+  transform-origin: 50% 100%;
+}
+.mega {
+  font-size: clamp(54px, 15.5vw, 250px);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+}
+.huge {
+  font-size: clamp(44px, 9vw, 148px);
+  font-weight: 750;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
